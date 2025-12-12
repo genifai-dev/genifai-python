@@ -1,0 +1,11 @@
+*
+!.gitignore
+!LICENSE
+!README.md
+!CHANGELOG.md
+!pyproject.toml
+!src/
+!src/**
+!sample/
+!sample/**
+!requirements.txt

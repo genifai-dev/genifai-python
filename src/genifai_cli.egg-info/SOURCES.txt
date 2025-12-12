@@ -1,0 +1,13 @@
+LICENSE
+README.md
+pyproject.toml
+src/genifai/__init__.py
+src/genifai/cli.py
+src/genifai/client.py
+src/genifai/config.py
+src/genifai_cli.egg-info/PKG-INFO
+src/genifai_cli.egg-info/SOURCES.txt
+src/genifai_cli.egg-info/dependency_links.txt
+src/genifai_cli.egg-info/entry_points.txt
+src/genifai_cli.egg-info/requires.txt
+src/genifai_cli.egg-info/top_level.txt

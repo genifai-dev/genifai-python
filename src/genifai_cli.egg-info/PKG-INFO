@@ -1,0 +1,198 @@
+Metadata-Version: 2.4
+Name: genifai-cli
+Version: 0.1.0
+Summary: AI-powered HTTP test case generator CLI
+Author-email: Your Name <your.email@example.com>
+License: MIT
+Project-URL: Homepage, https://github.com/yourusername/genifai-cli
+Project-URL: Repository, https://github.com/yourusername/genifai-cli
+Keywords: testing,http,testcase,ai,cli
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: requests>=2.31.0
+Requires-Dist: click>=8.1.0
+Requires-Dist: rich>=13.0.0
+Requires-Dist: pyyaml>=6.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0.0; extra == "dev"
+Requires-Dist: black>=23.0.0; extra == "dev"
+Dynamic: license-file
+
+# GenifAI CLI
+
+AI-powered HTTP test case generator
+
+## Installation
+```bash
+pip install genifai-cli
+```
+
+## Quick Start
+
+### 1. Configure
+```bash
+genifai configure
+```
+
+### 2. Set default language (choose one method)
+
+**Option A: Command line**
+```bash
+genifai configure --default-language python
+```
+
+**Option B: Environment variable**
+```bash
+export GENIFAI_LANGUAGE=python
+export GENIFAI_FRAMEWORK=pytest
+```
+
+**Option C: Per-command**
+```bash
+genifai generate -m POST -e /api/users --language python
+```
+
+### 3. Generate test cases
+```bash
+# Using default/configured language
+genifai generate -m POST -e /api/users -b '{"name":"John"}'
+
+# Specifying language
+genifai generate -m POST -e /api/users --language python
+
+# With output file
+genifai generate -m GET -e /api/users -o test_api.py
+```
+
+## Usage
+
+### Configure
+```bash
+# Interactive
+genifai configure
+
+# With options
+genifai configure --api-key YOUR_KEY --default-language python
+```
+
+### Generate Test Cases
+```bash
+genifai generate \
+  --method POST \
+  --endpoint /api/users \
+  --language python \
+  --body '{"name":"test","email":"test@example.com"}' \
+  --header "Content-Type:application/json" \
+  --output test_users.py
+```
+
+### Validate Tests
+```bash
+genifai validate ./tests/ --language python
+```
+
+### List Languages
+```bash
+genifai languages
+```
+
+### Check Status
+```bash
+genifai status
+```
+
+## Language Specification Priority
+
+1. `--language` option (highest)
+2. `GENIFAI_LANGUAGE` environment variable
+3. Default language in config file
+4. Error if none specified
+
+## Supported Languages
+
+- Python (pytest, unittest)
+- JavaScript (jest, mocha)
+- TypeScript (jest)
+- Go (testify)
+- Rust (cargo-test)
+- Java (junit)
+- Ruby (rspec)
+- PHP (phpunit)
+- C (cunit)
+- C++ (gtest)
+- C# (nunit)
+
+## Environment Variables
+
+- `GENIFAI_API_KEY` - API key
+- `GENIFAI_LANGUAGE` - Default language
+- `GENIFAI_FRAMEWORK` - Default framework
+- `GENIFAI_BASE_URL` - API base URL
+
+## Using with direnv
+```bash
+# .envrc
+export GENIFAI_LANGUAGE=python
+export GENIFAI_FRAMEWORK=pytest
+
+# Allow direnv
+direnv allow
+```
+
+## License
+
+MIT
+```
+
+### 7. `.gitignore`
+```
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Config
+.genifai/
