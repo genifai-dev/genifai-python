@@ -1,3 +1,4 @@
+
 # Genifai
 
 AI-powered test generator that creates test cases for target functions in C standalone programs.\
@@ -5,6 +6,15 @@ Uses static analysis and call graphs, powered by Claude Anthropic.
 
 **Generate + Verify + AI = Genifai**
 
+
+## 🚧 Temporarily Suspended (Posted: Dec 13, 2025)
+
+Due to unexpectedly high traffic, the server is currently suspended.
+We're working to ensure stability and will resume service as soon as possible.
+
+Updates on the restart schedule will be posted here.
+
+Thank you for your interest and patience.
 
 
 ## 🍏 **Free trial available!**
