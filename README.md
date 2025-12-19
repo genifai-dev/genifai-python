@@ -14,7 +14,14 @@ We're working to ensure stability and will resume service as soon as possible.
 
 Updates on the restart schedule will be posted here.
 
+### 👉 **Join the Waitlist**
+Get notified when we reopen:
+https://forms.gle/HvfdRrDi8gDNYZci6
+
+**Expected reopening:** Late December 2025 / Early January 2026
+
 Thank you for your interest and patience.
+
 
 
 ## 🍏 **Free trial available!**
