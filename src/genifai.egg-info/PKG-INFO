@@ -5,8 +5,8 @@ Summary: AI-powered test case generator for C projects
 Author-email: dev-x00 <genifai.dev@gmail.com>
 License: MIT
 Project-URL: Homepage, https://genifai-web.vercel.app
-Project-URL: Repository, https://github.com/genifai-dev/genifai
-Keywords: testing,testcase,ai,code-analysis,cli,api
+Project-URL: Repository, https://github.com/genifai-dev/genifai-python
+Keywords: testing,testcase,ai,code-analysis,c-language,cli
 Classifier: Development Status :: 3 - Alpha
 Classifier: Intended Audience :: Developers
 Classifier: License :: OSI Approved :: MIT License
@@ -34,17 +34,16 @@ Dynamic: license-file
 # Genifai
 
 AI-powered test generator that creates test cases for target functions in C standalone programs.\
-Uses static analysis and call graphs, powered by Claude Sonnet 4.0 from Anthropic.
+Uses static analysis and call graphs, powered by Claude Anthropic.
 
-<p align="center">
-  <strong>Generate + Verify + AI = Genifai</strong>
-</p>
+**Generate + Verify + AI = Genifai**
+
 
 
 ## 🍏 **Free trial available!**
 
-**Currently in trial period** - you can use Genifai **without setting `GENIFAI_API_KEY`**.  
-Only **`CLAUDE_API_KEY`** is required to get started (and **`AZURE_ENDPOINT`** if using Azure Databricks)!
+**Currently in trial period** - you can use Genifai **without any registration**.  
+Only **`CLAUDE_API_KEY`** is required to get started (and **`AZURE_ENDPOINT`** if using Azure Databricks).
 
 ## Installation
 ```bash
@@ -97,9 +96,10 @@ source ~/.bashrc
 ```
 
 ### 3. Prepare build script
-Prepare a build script for your target program.
+Create a build script named `build.sh` inside your source directory (the directory you'll pass to `-d` option).
 Your build script must satisfy the following:
 - The script filename must be exactly `build.sh`
+- Place it inside the source directory. For example, if your source is at /path/to/source, then the build script should be at /path/to/source/build.sh
 - Executable permission: `chmod +x build.sh`
 - Coverage instrumentation: Add `-fprofile-arcs -ftest-coverage` (or `--coverage`) to generate `.gcno` files
 - Compilation database: Use bear to generate `compile_commands.json`
@@ -141,7 +141,7 @@ genifai analyze \
 Create a file specifying the target functions you want to test.
 Format: one target per line as `relative_file_path:line_number`
 
-Example `target.txt`:
+Example `targets.txt`:
 ```
 src/parser.c:145
 src/parser.c:203
@@ -156,7 +156,7 @@ genifai generate \
   -d instrumented_target/source \
   -l c \
   -m metadata_output \
-  -t target.txt \
+  -t /path/to/source/targets.txt \
   -i 5 \
   -o test_output
 ```
@@ -193,11 +193,13 @@ export CXXFLAGS="-fprofile-arcs -ftest-coverage -O0 -g"
 export LDFLAGS="-lgcov --coverage"
 
 # Run configure
+./autogen.sh
 ./configure --prefix=$(pwd)/install --disable-shared --enable-static
 
 # Build while generating compile_commands.json
 bear -- make -j$(nproc)
 EOF
+
 chmod +x build.sh
 ```
 
@@ -209,13 +211,15 @@ Ensure the build script works correctly before proceeding, particularly verify t
 ```
 
 ### 3. Prepare the target functions
-Specify targets in `target.txt`:
+Specify targets in `targets.txt`:
 ```bash
-cat > target.txt << 'EOF'
-src/parser.c:145
-src/parser.c:203
+cat > targets.txt << 'EOF'
+libtiff/tif_dirwrite.c:3033
+libtiff/tif_swab.c:120
 EOF
 ```
+The target functions are `TIFFWriteDirectoryTagData` and `TIFFSwabArrayOfLong8`.
+
 
 ### 4. Configure your API key
 ```bash
@@ -224,8 +228,7 @@ GENIFAI_KEY=$(genifai keys generate | tail -n 1)
 genifai configure \
   --api-type claude \
   --genifai-api-key $GENIFAI_KEY \
-  --claude-api-key YOUR_CLAUDE_API_KEY \
-  --default-language c
+  --claude-api-key YOUR_CLAUDE_API_KEY
 
 echo 'source /home/ubuntu/.genifai/env' >> ~/.bashrc
 source ~/.bashrc
@@ -239,15 +242,17 @@ Before proceeding, make sure your sample project includes:
 
 Now, run the analysis:
 ```bash
-cd ../.. # or cd ~/workspace
+cd ../.. # or cd /path/to/workspace
 # Analyze the codebase
 genifai analyze \
   -d sample/libtiff \
-  -b sample/libtiff \
+  -b sample/libtiff/build.sh \
   -l c \
   -m metadata_output \
   -o instrumented_target
 ```
+
+**Note:** The analysis process may take some time depending on the project size. For large projects like libtiff, it can take several minutes to complete.
 
 
 ### 6. Run the test generation workflow
@@ -257,11 +262,31 @@ genifai generate \
   -d instrumented_target/libtiff \
   -l c \
   -m metadata_output \
-  -t targets.txt \
+  -t sample/libtiff/targets.txt \
   -i 5 \
   -o test_output
 ```
 
+After running `genifai generate`, test files are created in the output directory:
+```
+test_output/testcases/
+├── test.c              # Test source code
+└── {timestamp}.sh      # Build and run script
+```
+- **`.c` files**: Test programs ready to compile
+- **`.sh` files**: Build and run scripts
+
+### 7. Run the generated tests
+```bash
+# Copy test files to your source directory
+cp test_output/testcases/*.c sample/libtiff/
+cp test_output/testcases/*.sh sample/libtiff/
+
+# Navigate and run
+cd sample/libtiff
+chmod +x *.sh
+./{timestamp}.sh
+```
 
 ## Option
 ### Generate call graph
@@ -298,6 +323,9 @@ genifai generate \
   - Efficient and accurate static analysis integration
 - Genifai is exclusively powered by Claude (Anthropic), and we have no plans to integrate with other AI APIs. We believe Claude provides the best understanding of code structure and test generation quality.
 
+**Note**: We will update to **Claude Opus 4.5** soon.
+
+
 ## LLM API type
 You can use one of the following interfaces.
 - `claude`: Direct Anthropic API
@@ -319,9 +347,9 @@ AZURE_ENDPOINT        # Your Azure endpoint
 
 ## Requirements
 
-- Python 3.12+
-- Valid Genifai API key
-- Source code with build metadata
+- Python 3.8+
+- Valid Claude API key
+
 
 ## License
 

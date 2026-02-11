@@ -12,7 +12,7 @@ license = {text = "MIT"}
 authors = [
     {name = "dev-x00", email = "genifai.dev@gmail.com"}
 ]
-keywords = ["testing", "testcase", "ai", "code-analysis", "cli", "api"]
+keywords = ["testing", "testcase", "ai", "code-analysis", "c-language", "cli"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
