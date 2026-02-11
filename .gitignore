@@ -8,4 +8,6 @@
 !src/**
 !sample/
 !sample/**
+!docs/
+!docs/**
 !requirements.txt
